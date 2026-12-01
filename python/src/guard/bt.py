@@ -56,11 +56,31 @@ class Selector(Node):
 
 
 def build_guard_tree() -> Node:
-    """Selector[ Sequence[see_player, chase], Sequence[hear_noise, investigate], patrol ]"""
+    """Priority tree equivalent to the FSM: attack, chase, alert, search, patrol."""
+
+    def branch(condition: Callable[[dict], bool], state: str) -> Sequence:
+        return Sequence(
+            Condition(condition),
+            Action(lambda bb: bb.update(next_state=state) or Status.RUNNING),
+        )
+
+    def confirmed(bb: dict) -> bool:
+        return bb["seen_for"] >= 1.0 or bb["state"] in {"CHASE", "ATTACK", "SEARCH"}
+
     return Selector(
-        Sequence(Condition(lambda bb: bb.get("see_player")),
-                 Action(lambda bb: bb.update(action="chase") or Status.RUNNING)),
-        Sequence(Condition(lambda bb: bb.get("hear_noise")),
-                 Action(lambda bb: bb.update(action="investigate") or Status.RUNNING)),
-        Action(lambda bb: bb.update(action="patrol") or Status.RUNNING),
+        branch(lambda bb: bb["can_see"] and confirmed(bb) and bb["distance"] <= 1.5, "ATTACK"),
+        branch(lambda bb: bb["can_see"] and confirmed(bb), "CHASE"),
+        branch(lambda bb: bb["can_see"], "ALERT"),
+        branch(
+            lambda bb: (
+                not bb["can_see"]
+                and (
+                    (bb["state"] in {"CHASE", "ATTACK"} and bb["lost_for"] >= 3.0)
+                    or (bb["state"] == "SEARCH" and bb["search_for"] < 10.0)
+                )
+            ),
+            "SEARCH",
+        ),
+        branch(lambda bb: bb["state"] in {"CHASE", "ATTACK"} and bb["lost_for"] < 3.0, "CHASE"),
+        Action(lambda bb: bb.update(next_state="PATROL") or Status.RUNNING),
     )
