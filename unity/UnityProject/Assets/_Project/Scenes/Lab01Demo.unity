@@ -746,7 +746,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 426806605}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 520332051}
+  m_Script: {fileID: 11500000, guid: 4b5f4fdafa354c7d91647cf82cca346e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Lab01.Runtime::Lab01.AI.PlayerMover
   Speed: 4
@@ -942,21 +942,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!115 &520332051
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: PlayerMover
-  m_Namespace: Lab01.AI
-  m_AssemblyName: Lab01.Runtime
 --- !u!1 &526774276
 GameObject:
   m_ObjectHideFlags: 0
@@ -1107,7 +1092,7 @@ NavMeshAgent:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 600424305}
-  m_Enabled: 1
+  m_Enabled: 0
   m_AgentTypeID: 0
   m_Radius: 0.5
   m_Speed: 3
@@ -1408,7 +1393,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 837660834}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 1925601978}
+  m_Script: {fileID: 11500000, guid: b5fd032ced524ba4a405ec829a6a84b6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Lab01.Runtime::Lab01.AI.DemoUI
 --- !u!114 &837660836
@@ -2848,21 +2833,6 @@ Material:
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
---- !u!115 &1925601978
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: DemoUI
-  m_Namespace: Lab01.AI
-  m_AssemblyName: Lab01.Runtime
 --- !u!1 &1964189286
 GameObject:
   m_ObjectHideFlags: 0

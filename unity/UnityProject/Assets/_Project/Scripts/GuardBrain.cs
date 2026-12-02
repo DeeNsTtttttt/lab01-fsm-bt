@@ -36,9 +36,10 @@ namespace Lab01.AI
         public bool CanSee()
         {
             if(!Player)return false;
-            Vector3 origin=transform.position+Vector3.up, delta=Player.position-origin;
+            Vector3 origin=transform.position, delta=Player.position-origin;
             if(delta.magnitude>ViewDistance||Vector3.Angle(transform.forward,delta)>FieldOfView*.5f)return false;
-            return !Physics.Raycast(origin,delta.normalized,delta.magnitude,Obstacles);
+            return !Physics.Raycast(origin, delta.normalized, out var hit, delta.magnitude, Obstacles)
+                || hit.transform == Player;
         }
         GuardState DecideFSM(bool v)
         {
@@ -61,6 +62,7 @@ namespace Lab01.AI
         }
         void Act(bool visible)
         {
+            if (!agent.isOnNavMesh) return;
             if(State==GuardState.Patrol&&Waypoints.Length>0){if(!agent.pathPending&&agent.remainingDistance<.4f){waypoint=(waypoint+1)%Waypoints.Length;agent.SetDestination(Waypoints[waypoint].position);}}
             else if(State==GuardState.Chase||State==GuardState.Search)agent.SetDestination(visible?Player.position:lastKnown);
             else agent.ResetPath();
@@ -70,10 +72,5 @@ namespace Lab01.AI
         void Face(Vector3 p){var d=p-transform.position;d.y=0;if(d.sqrMagnitude>.01f)transform.rotation=Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(d),180*Time.deltaTime);}
         public void HearNoise(Vector3 point){lastKnown=point;if(State==GuardState.Patrol)History.Add("Noise investigated at "+point);}
         public void SetMode(BrainMode mode){Mode=mode;State=GuardState.Patrol;seen=lost=search=0;History.Add("Mode: "+mode);}
-    }
-    public class PlayerMover : MonoBehaviour
-    {
-        public float Speed=4;
-        void Update(){var v=new Vector3(Input.GetAxisRaw("Horizontal"),0,Input.GetAxisRaw("Vertical")).normalized;transform.position+=v*Speed*Time.deltaTime;if(v.sqrMagnitude>.01f)transform.rotation=Quaternion.LookRotation(v);}
     }
 }
