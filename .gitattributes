@@ -17,6 +17,8 @@
 *.a filter=lfs diff=lfs merge=lfs -text
 *.unitypackage filter=lfs diff=lfs merge=lfs -text
 *.asset filter=lfs diff=lfs merge=lfs -text
+# Project settings are YAML text, so keep them in Git rather than LFS (also permits updates on a public fork).
+unity/UnityProject/ProjectSettings/*.asset -filter -diff -merge text eol=lf
 # YAML-ассеты Unity — текст, нормальный diff
 *.unity text eol=lf
 *.prefab text eol=lf

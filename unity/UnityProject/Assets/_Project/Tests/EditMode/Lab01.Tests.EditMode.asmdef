@@ -1,0 +1,1 @@
+{"name":"Lab01.Tests.EditMode","rootNamespace":"Lab01.Tests","references":["Lab01.Runtime"],"includePlatforms":["Editor"],"excludePlatforms":[],"allowUnsafeCode":false,"overrideReferences":false,"precompiledReferences":[],"autoReferenced":false,"defineConstraints":[],"versionDefines":[],"noEngineReferences":false,"optionalUnityReferences":["TestAssemblies"]}
